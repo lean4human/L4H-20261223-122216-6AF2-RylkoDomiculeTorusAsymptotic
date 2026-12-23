@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2n X 2n",
+      "id": "side",
+      "lean_fragment": "Fin (2 * n) × Fin (2 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "king's graph",
+      "id": "moves",
+      "lean_fragment": "def rylkoStep",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "toroidal grid",
+      "id": "wrap",
+      "lean_fragment": "(r + 1) % w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each of them counts as a separate piece",
+      "id": "parallel",
+      "lean_fragment": "Finset (Fin w × Fin w × Fin 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "perfect matchings",
+      "id": "coverage",
+      "lean_fragment": "∀ i j : Fin w, ∃! e, e ∈ E ∧ rylkoIncident e i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of domicule tilings",
+      "id": "count",
+      "lean_fragment": "Nat.card {E : Finset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where s = A401669",
+      "id": "free",
+      "lean_fragment": "rylkoTiling (2 * n) E ∧ ∀ e ∈ E, rylkoInside e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s = A401669",
+      "id": "entropy",
+      "lean_fragment": "Tendsto (fun n : ℕ => Real.log (rylkoFree n : ℝ) / (4 * (n : ℝ) ^ 2)) atTop (𝓝 s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2*exp(4*s*n^2)",
+      "id": "normalization",
+      "lean_fragment": "2 * Real.exp (4 * s * (n : ℝ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) ~ 2*exp(4*s*n^2)",
+      "id": "ratio",
+      "lean_fragment": "Tendsto (fun n : ℕ => (rylkoTorus n : ℝ) /",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) ~",
+      "id": "limit",
+      "lean_fragment": "atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f788e674f097b0469d0731b444fc3109a8de43b8",
+  "reading": {
+    "en": {
+      "contribution": "The limiting ratio tests the constant left undetermined by the entropy per cell. Known finite counts and existence of the entropy do not fix that constant.",
+      "credit": "Dawid Ryłko proposed the leading factor. The Open Math Agents contributor qingzhumengxiao proved existence of the free entropy and agreement of the exponential growth rates. Deldor14 split the remaining doubling condition into two parts. On December 23 the finite count by sashaMSU was merged. The limiting estimate remains open.",
+      "motivation": "Dividing the logarithm by the area erases a fixed multiplier. Can a torus have exactly twice the leading exponential count in the limit?",
+      "statement": "On a labelled $2n\\times 2n$ square grid, identify opposite edges. From each cell take one undirected edge to each of its right, lower left, lower and lower right neighbours, with coordinates read modulo $2n$. Retain each edge separately, even if its endpoints duplicate those of another edge. A domicule tiling selects edges so that every cell belongs to exactly one selected edge. Diagonals may cross. Write $a(n)$ for the number of tilings, with $a(0)=1$ for the empty board.\n\nLet $b(n)$ count the same tilings of the square before its edges are identified, so no piece may wrap around. Define the entropy per cell by the free square limit\n$$s=\\lim_{n\\to\\infty}\\frac{\\log b(n)}{4n^2}.$$\nDoes the free square limit exist with the following asymptotic relation for the torus?\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{2\\exp(4sn^2)}=1.$$\nThe free limit is already known to exist. The question concerns the exact factor $2$.",
+      "title": "Does the toroidal domicule count have leading factor two?"
+    },
+    "zh": {
+      "contribution": "极限比值能检验每格熵没有确定的常数因子。有限数表和熵的存在性都无法单独确定它。",
+      "credit": "Dawid Ryłko 提出渐近系数猜想。Open Math Agents 贡献者 qingzhumengxiao 已证明自由边界的熵存在，且两种边界下的指数增长率相同。Deldor14 将剩余的倍增条件拆为两部分。sashaMSU 给出的有限计数证明于十二月二十三日合入，极限估计仍待解决。",
+      "motivation": "取对数后再除以面积会丢掉常数因子。环面的铺法数与主要指数项的比值会趋于二吗？",
+      "statement": "把带标号的 $2n\\times 2n$ 方格的两对对边分别粘合。从每个格子分别向右、左下、正下、右下各取一条无向边，坐标按 $2n$ 取模。即使端点相同，不同位置或方向产生的边仍分别保留。选取若干条边，使每个格子恰好属于一条选中的边，就得到一种双格铺法。两条对角线允许交叉。记铺法数为 $a(n)$，空棋盘约定 $a(0)=1$。\n\n记 $b(n)$ 为同一方格在粘合对边之前的双格铺法数，此时不允许跨越边界。用自由边界方格的极限定义每格的熵\n$$s=\\lim_{n\\to\\infty}\\frac{\\log b(n)}{4n^2}.$$\n是否存在这样的熵，使得环面铺法数满足下列渐近关系？\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{2\\exp(4sn^2)}=1.$$\n自由边界的极限已知存在。这里待解决的是系数 $2$ 是否精确。",
+      "title": "环面双格铺法数的渐近系数是否为二？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-122216-6AF2-RylkoDomiculeTorusAsymptotic",
+  "review_scope": {
+    "boundary_cases": "The free board excludes the last row for downward starts, the first column for down left and the last column for right and down right. The natural index may begin at zero because changing finitely many values does not change either limit. No decimal approximation defines the entropy.",
+    "correspondence": {
+      "conclusion": "There is a real free entropy per cell for which the normalized torus count tends to one.",
+      "correspondence": "An edge is labelled by its start row, start column and one of four directions. Codes zero through three mean right, down left, down and down right. Each undirected adjacency occurs once for sides at least four. On side two the labels distinguish the two horizontal, two vertical and four diagonal incidences. A finite set of labels removes order, and the unique incidence condition covers each cell once. The free board excludes the last row for downward starts, the first column for down left and the last column for right and down right. The natural index may begin at zero because changing finitely many values does not change either limit. No decimal approximation defines the entropy.",
+      "definitions": "The size parameter is a nonnegative integer. Count each set of edges once. Rotations and reflections do not identify tilings. On the board of side two the horizontal and vertical neighbours each have two connecting edges and the diagonal neighbour has four.",
+      "hypotheses": "Take the same sequence of positive even side lengths tending to infinity for both boundary conditions.",
+      "reviewer": "site-review-OT8dNXNk-nKyrEmPk1x7KPSEVS8qwWYh27MKXFuj5oE",
+      "scope": "The free board excludes the last row for downward starts, the first column for down left and the last column for right and down right. The natural index may begin at zero because changing finitely many values does not change either limit. No decimal approximation defines the entropy.",
+      "source_statement": "On a labelled $2n\\times 2n$ square grid, identify opposite edges. From each cell take one undirected edge to each of its right, lower left, lower and lower right neighbours, with coordinates read modulo $2n$. Retain each edge separately, even if its endpoints duplicate those of another edge. A domicule tiling selects edges so that every cell belongs to exactly one selected edge. Diagonals may cross. Write $a(n)$ for the number of tilings, with $a(0)=1$ for the empty board.\n\nLet $b(n)$ count the same tilings of the square before its edges are identified, so no piece may wrap around. Define the entropy per cell by the free square limit\n$$s=\\lim_{n\\to\\infty}\\frac{\\log b(n)}{4n^2}.$$\nDoes the free square limit exist with the following asymptotic relation for the torus?\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{2\\exp(4sn^2)}=1.$$\nThe free limit is already known to exist. The question concerns the exact factor $2$."
+    },
+    "dependencies": "Finite edge sets, modular coordinates, cardinalities, matrix powers and trace, real logarithms, exponentials and limits as applicable.",
+    "domains": "The size parameter is a nonnegative integer. Count each set of edges once. Rotations and reflections do not identify tilings. On the board of side two the horizontal and vertical neighbours each have two connecting edges and the diagonal neighbour has four.",
+    "nonvacuity": "There is one empty edge set at size zero. At every positive even side one may pair columns zero and one, two and three, and so on in each row. These edges also fit the free board.",
+    "preparer": "site-publication-f788e674f097b0469d0731b444fc3109a8de43b8",
+    "reviewer": "site-review-OT8dNXNk-nKyrEmPk1x7KPSEVS8qwWYh27MKXFuj5oE",
+    "source_sha256": "9ebfefe4e8a2df89a0c3f8ee947fe2be88712c4f5a88c73831c61fae9a267871",
+    "target_digest": "64ad0db91999ffac7fcd0d56a505bac2fbcb4ca44c6a9fd70cb3e8b540511576"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dawid Ryłko"
+    ],
+    "locator": "OEIS A401670, revision nine, lines five and six and the conjecture in the second formula on line ten. The entropy is specified by the linked sequence A401669.",
+    "path": "README.md",
+    "prior_credit": "Dawid Ryłko proposed the leading factor. The Open Math Agents contributor qingzhumengxiao proved existence of the free entropy and agreement of the exponential growth rates. Deldor14 split the remaining doubling condition into two parts. On December 23 the finite count by sashaMSU was merged. The limiting estimate remains open.",
+    "revision": "f788e674f097b0469d0731b444fc3109a8de43b8",
+    "sha256": "9ebfefe4e8a2df89a0c3f8ee947fe2be88712c4f5a88c73831c61fae9a267871"
+  },
+  "source_digest": "9ebfefe4e8a2df89a0c3f8ee947fe2be88712c4f5a88c73831c61fae9a267871",
+  "sources": {
+    "README.md": {
+      "sha256": "9ebfefe4e8a2df89a0c3f8ee947fe2be88712c4f5a88c73831c61fae9a267871"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef rylkoStep (w j : ℕ) (d : Fin 4) : ℕ :=\n  if d.val = 0 then (j + 1) % w\n  else if d.val = 1 then (j + w - 1) % w\n  else if d.val = 2 then j\n  else (j + 1) % w\n\ndef rylkoIncident {w : ℕ} (e : Fin w × Fin w × Fin 4) (i j : Fin w) : Prop :=\n  let r := e.1.val\n  let c := e.2.1.val\n  let d := e.2.2\n  (i.val = r ∧ j.val = c) ∨\n    (i.val = (if d.val = 0 then r else (r + 1) % w) ∧ j.val = rylkoStep w c d)\n\ndef rylkoTiling (w : ℕ) (E : Finset (Fin w × Fin w × Fin 4)) : Prop :=\n  ∀ i j : Fin w, ∃! e, e ∈ E ∧ rylkoIncident e i j\n\nnoncomputable def rylkoTorus (n : ℕ) : ℕ :=\n  Nat.card {E : Finset (Fin (2 * n) × Fin (2 * n) × Fin 4) // rylkoTiling (2 * n) E}\n\ndef rylkoInside {w : ℕ} (e : Fin w × Fin w × Fin 4) : Prop :=\n  let r := e.1.val\n  let c := e.2.1.val\n  let d := e.2.2.val\n  (d ≠ 0 → r + 1 < w) ∧ (d = 1 → 0 < c) ∧ (d = 0 ∨ d = 3 → c + 1 < w)\n\nnoncomputable def rylkoFree (n : ℕ) : ℕ :=\n  Nat.card {E : Finset (Fin (2 * n) × Fin (2 * n) × Fin 4) //\n    rylkoTiling (2 * n) E ∧ ∀ e ∈ E, rylkoInside e}\n\nopen Filter\nopen scoped Topology\n\ndef wishpool_target_prop : Prop :=\n  ∃ s : ℝ,\n    Tendsto (fun n : ℕ => Real.log (rylkoFree n : ℝ) / (4 * (n : ℝ) ^ 2)) atTop (𝓝 s) ∧\n    Tendsto (fun n : ℕ => (rylkoTorus n : ℝ) /\n      (2 * Real.exp (4 * s * (n : ℝ) ^ 2))) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "64ad0db91999ffac7fcd0d56a505bac2fbcb4ca44c6a9fd70cb3e8b540511576"
+  },
+  "target_id": "proposition"
+}
